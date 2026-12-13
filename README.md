@@ -81,6 +81,7 @@ SEIR_Projects/
 ├── scraper.py         # the scraper (CLI entry point)
 ├── test_scraper.py    # offline unit tests (HTTP is mocked)
 ├── requirements.txt   # requests, beautifulsoup4
+├── LICENSE            # MIT
 └── README.md
 ```
 
@@ -96,6 +97,10 @@ python -m unittest -v
 
 - Links are printed as they appear in the page, so relative links like `/about` are not turned into full URLs.
 - Pages that build their content with JavaScript will look mostly empty, because the scraper reads only the raw HTML.
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ## Author
 
