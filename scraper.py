@@ -4,11 +4,12 @@ from bs4 import BeautifulSoup
 
 def my_code(input_url):
     try:
-        response_n = requests.get(input_url) 
-        html = response_n.text
-        soup = BeautifulSoup(html, "html.parser")
-    except Exception as e: 
-        print(e)
+        response_n = requests.get(input_url, timeout=10)
+        response_n.raise_for_status()
+    except requests.RequestException as e:
+        print(f"Error fetching {input_url}: {e}", file=sys.stderr)
+        sys.exit(1)
+    soup = BeautifulSoup(response_n.text, "html.parser")
 
     print("\n#Page-Title")
     if soup.title:
@@ -33,7 +34,7 @@ def my_code(input_url):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python script.py <URL>")
+        print("Usage: python scraper.py <URL>")
         sys.exit(1)
 
     sys_url = sys.argv[1]
