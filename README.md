@@ -28,17 +28,28 @@ python scraper.py https://example.com
 
 ## Example output
 
+Scraping [info.cern.ch](http://info.cern.ch), the home of the first website:
+
 ```text
-$ python scraper.py https://example.com
+$ python scraper.py http://info.cern.ch
 
 #Page-Title
-Example Domain
+http://info.cern.ch
 
 #Page-Body
-This domain is for use in documentation examples without needing permission. ...
+http://info.cern.ch
+http://info.cern.ch - home of the first website
+From here you can:
+Browse the first website
+Browse the first website using the line-mode browser simulator
+Learn about the birth of the web
+Learn about CERN, the physics laboratory where the web was born
 
 #Page-Link
-...
+http://info.cern.ch/hypertext/WWW/TheProject.html
+http://line-mode.cern.ch/www/hypertext/WWW/TheProject.html
+http://home.web.cern.ch/topics/birth-web
+http://home.web.cern.ch/about
 ```
 
 Save the output to a file:
